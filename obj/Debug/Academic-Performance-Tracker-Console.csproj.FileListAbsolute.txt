@@ -1,0 +1,7 @@
+C:\Users\Katlego\Documents\GitHub\Academic-Performance-Tracker-Console\bin\Debug\Academic-Performance-Tracker-Console.exe.config
+C:\Users\Katlego\Documents\GitHub\Academic-Performance-Tracker-Console\bin\Debug\Academic-Performance-Tracker-Console.exe
+C:\Users\Katlego\Documents\GitHub\Academic-Performance-Tracker-Console\bin\Debug\Academic-Performance-Tracker-Console.pdb
+C:\Users\Katlego\Documents\GitHub\Academic-Performance-Tracker-Console\obj\Debug\Academic-Performance-Tracker-Console.csproj.AssemblyReference.cache
+C:\Users\Katlego\Documents\GitHub\Academic-Performance-Tracker-Console\obj\Debug\Academic-Performance-Tracker-Console.csproj.CoreCompileInputs.cache
+C:\Users\Katlego\Documents\GitHub\Academic-Performance-Tracker-Console\obj\Debug\Academic-Performance-Tracker-Console.exe
+C:\Users\Katlego\Documents\GitHub\Academic-Performance-Tracker-Console\obj\Debug\Academic-Performance-Tracker-Console.pdb

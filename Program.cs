@@ -26,7 +26,7 @@ namespace Academic_Performance_Tracker_Console
             int markObtained;
             int markAchievable;
             int finalMarkWeight;
-            int totalFinalMark;
+            double totalFinalMark = 0;
 
             Console.Clear();
             Console.WriteLine("Enter the module information:");
@@ -50,7 +50,10 @@ namespace Academic_Performance_Tracker_Console
                     //enter details per task
                     markObtained = InputValidation("Enter the mark obtained: ");
                     markAchievable = InputValidation("Enter the marks achievable: ");
-                    finalMarkWeight = InputValidation("Enter the weight of the task to the final semester mark");
+                    finalMarkWeight = InputValidation("Enter the weight of the task to the final semester mark in percentage (%): ");
+
+                    //calculate the module mark contribution to final mark
+                    totalFinalMark += ModuleContribution(markObtained, markAchievable, finalMarkWeight);
                 }
 
 
@@ -84,6 +87,15 @@ namespace Academic_Performance_Tracker_Console
             } while(!isValid);
 
             return input;
+        }
+
+        //calculate the current standing of the modules mark
+        static double ModuleContribution(int markObtained, int markAchievable, int moduleWeight)
+        {
+            //calculate the contribution of the mark obtained from a test
+            double moduleContribution = (markObtained / markAchievable) * (moduleWeight / 100);
+
+            return moduleContribution;
         }
 
     } //class
