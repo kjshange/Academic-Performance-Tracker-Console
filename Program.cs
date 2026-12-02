@@ -13,7 +13,8 @@ namespace Academic_Performance_Tracker_Console
          * iterate through the list to add the values of each task mark
          * display the value using a method
          */
-        static double totalFinalMark;
+        static List<double> markContribution = new List<double>();
+        static double contributionMark;
 
         static void Main(string[] args)
         {
@@ -33,8 +34,9 @@ namespace Academic_Performance_Tracker_Console
             int markObtained;
             int markAchievable;
             int finalMarkWeight;
+            double finalmark = 0;
             
-            
+
             Console.Clear();
             Console.WriteLine("Enter the module information:");
 
@@ -59,12 +61,18 @@ namespace Academic_Performance_Tracker_Console
                     markAchievable = InputValidation("Enter the marks achievable: ");
                     finalMarkWeight = InputValidation("Enter the weight of the task to the final semester mark in percentage (%): ");
 
-                    //calculate the module mark contribution to final mark
-                    totalFinalMark += ModuleContribution(markObtained, markAchievable, finalMarkWeight);
+                    //calculate the task's contribution mark
+                    contributionMark = (markObtained / markAchievable) * (finalMarkWeight / 100);
+
+                    //add contribution mark to the list
+                    AddToList(contributionMark);
                 }
 
+                //calculate the final mark
+                finalmark = FinalMark(RetriveList());
+
                 //display the predicted final semester mark
-                DisplayPredictedSemesterMark(totalFinalMark, moduleName);
+                DisplayPredictedSemesterMark(finalmark, moduleName);
             }
 
 
@@ -98,13 +106,12 @@ namespace Academic_Performance_Tracker_Console
         }
 
         //calculate the current standing of the modules mark
-        static double ModuleContribution(int markObtained, int markAchievable, int moduleWeight)
-        {
-            //calculate the contribution of the mark obtained from a test
-            double moduleContribution = ((markObtained / markAchievable) * (moduleWeight / 100));
-
-            return moduleContribution;
-        }
+        //static double ModuleContribution(int markObtained, int markAchievable, int moduleWeight)
+        //{
+        //    //calculate the contribution of the mark obtained from a test
+            
+        //    return ((markObtained / markAchievable) * (moduleWeight / 100));
+        //}
 
         //display the final semester mark
         static void DisplayPredictedSemesterMark(double predictedMark, string moduleCode)
@@ -112,6 +119,33 @@ namespace Academic_Performance_Tracker_Console
             //banner
             Console.WriteLine("".PadRight(100, '-'));
             Console.WriteLine($"The predicted mark for {moduleCode.ToUpper()} is {predictedMark}");
+        }
+
+        //add the contribution marks to the contributionMark list
+        static void AddToList(double mark)
+        {
+            markContribution.Add(mark);
+        }
+
+        //return the global list
+        static List<double> RetriveList()
+        {
+            return markContribution;
+        }
+
+        //add the list contents together
+        static double FinalMark(List<double> list)
+        {
+            //variables
+            double finalPredictedMark = 0;
+
+            //iterate through the loop
+            foreach(double mark in list)
+            {
+                finalPredictedMark += mark;
+            }
+
+            return finalPredictedMark;
         }
 
     } //class
