@@ -29,18 +29,17 @@ namespace Academic_Performance_Tracker_Console
 
             //prompt user to enter the details for each of the modules
             string moduleName;
-            int moduleCredits;
-            int tasksNumber;
-            int markObtained;
-            int markAchievable;
-            int finalMarkWeight;
+            double moduleCredits;
+            double tasksNumber;
+            double markObtained;
+            double markAchievable;
+            double finalMarkWeight;
             double finalmark = 0;
-            
 
             Console.Clear();
             Console.WriteLine("Enter the module information:");
 
-            for(int i = 0; i < moduleCount; i++)
+            for (int i = 0; i < moduleCount; i++)
             {
                 //module details
                 Console.Write($"Module {i + 1} Code: ");
@@ -57,12 +56,12 @@ namespace Academic_Performance_Tracker_Console
                     Console.WriteLine("If the task has not been written or mark is not available, enter zero (0) \n");
 
                     //enter details per task
-                    markObtained = InputValidation("Enter the mark obtained: ");
-                    markAchievable = InputValidation("Enter the marks achievable: ");
-                    finalMarkWeight = InputValidation("Enter the weight of the task to the final semester mark in percentage (%): ");
+                    markObtained = (double)InputValidation("Enter the mark obtained: ");
+                    markAchievable = (double)InputValidation("Enter the marks achievable: ");
+                    finalMarkWeight = (double)InputValidation("Enter the weight of the task to the final semester mark in percentage (%): ");
 
                     //calculate the task's contribution mark
-                    contributionMark = (markObtained / markAchievable) * (finalMarkWeight / 100);
+                    contributionMark = (markObtained / markAchievable) * (finalMarkWeight);
 
                     //add contribution mark to the list
                     AddToList(contributionMark);
@@ -73,6 +72,10 @@ namespace Academic_Performance_Tracker_Console
 
                 //display the predicted final semester mark
                 DisplayPredictedSemesterMark(finalmark, moduleName);
+
+                //clear the list
+                ClearList();
+                Console.WriteLine("\n");
             }
 
 
@@ -94,31 +97,23 @@ namespace Academic_Performance_Tracker_Console
                 isValid = int.TryParse(Console.ReadLine(), out input);
 
                 //display an error message
-                if(!isValid)
+                if (!isValid)
                 {
-                    Console.WriteLine("\n\n\tInvalid input! Please try again...");
+                    Console.WriteLine("\n\tInvalid input! Please try again...\n");
 
                 }
 
-            } while(!isValid);
+            } while (!isValid);
 
             return input;
         }
-
-        //calculate the current standing of the modules mark
-        //static double ModuleContribution(int markObtained, int markAchievable, int moduleWeight)
-        //{
-        //    //calculate the contribution of the mark obtained from a test
-            
-        //    return ((markObtained / markAchievable) * (moduleWeight / 100));
-        //}
 
         //display the final semester mark
         static void DisplayPredictedSemesterMark(double predictedMark, string moduleCode)
         {
             //banner
-            Console.WriteLine("".PadRight(100, '-'));
-            Console.WriteLine($"The predicted mark for {moduleCode.ToUpper()} is {predictedMark}");
+            Console.WriteLine("\n\n".PadRight(100, '-'));
+            Console.WriteLine($"The predicted mark for {moduleCode.ToUpper()} is {predictedMark:C2}");
         }
 
         //add the contribution marks to the contributionMark list
@@ -140,12 +135,18 @@ namespace Academic_Performance_Tracker_Console
             double finalPredictedMark = 0;
 
             //iterate through the loop
-            foreach(double mark in list)
+            foreach (double mark in list)
             {
                 finalPredictedMark += mark;
             }
 
             return finalPredictedMark;
+        }
+
+        //clear the list
+        static void ClearList()
+        {
+            markContribution.Clear();
         }
 
     } //class
