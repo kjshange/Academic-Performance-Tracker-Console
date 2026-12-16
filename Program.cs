@@ -10,6 +10,9 @@ namespace Academic_Performance_Tracker_Console
     {
         static List<double> markContribution = new List<double>();
         static double contributionMark;
+        static List<string> modules = new List<string>();
+        static List<double> semesterMarks = new List<double>();
+        
 
         static void Main(string[] args)
         {
@@ -41,6 +44,9 @@ namespace Academic_Performance_Tracker_Console
                 moduleName = Console.ReadLine();
                 moduleCredits = InputValidation($"{moduleName.ToUpper()} Credits: ");
                 tasksNumber = InputValidation($"How many graded assessments are in {moduleName}: ");
+
+                //add the modules to the global list
+                modules.Add(moduleName);
 
                 //loop through the number of tasks
                 for (int j = 0; j < tasksNumber; j++)
@@ -78,12 +84,22 @@ namespace Academic_Performance_Tracker_Console
                 //calculate the final mark
                 finalmark = FinalMark(RetriveList());
 
-                //display the predicted final semester mark
-                DisplayPredictedSemesterMark(finalmark, moduleName);
+                //add the semester mark to the global list
+                semesterMarks.Add(finalmark);
 
                 //clear the list
                 ClearList();
                 Console.WriteLine("\n");
+            }
+
+            //display all the listed modules and their predicted marks
+            Console.Clear();
+            Console.WriteLine($"Hi, {userName} {userSurname}!");
+            Console.WriteLine("".PadRight(50, '_'));
+
+            for(int i = 0; i < modules.Count; i++)
+            {
+                Console.WriteLine($"Predicted mark for {modules[i].ToUpper()} is {semesterMarks[i]:F2}");
             }
 
 
@@ -114,14 +130,6 @@ namespace Academic_Performance_Tracker_Console
             } while (!isValid);
 
             return input;
-        }
-
-        //display the final semester mark
-        static void DisplayPredictedSemesterMark(double predictedMark, string moduleCode)
-        {
-            //banner
-            Console.WriteLine("\n\n".PadRight(100, '-'));
-            Console.WriteLine($"The predicted mark for {moduleCode.ToUpper()} is {predictedMark:F2}");
         }
 
         //add the contribution marks to the contributionMark list
