@@ -8,11 +8,6 @@ namespace Academic_Performance_Tracker_Console
 {
     class Program
     {
-        /* TODO: 
-         * create a genric list to store the values of the each task mark
-         * iterate through the list to add the values of each task mark
-         * display the value using a method
-         */
         static List<double> markContribution = new List<double>();
         static double contributionMark;
 
@@ -57,7 +52,20 @@ namespace Academic_Performance_Tracker_Console
 
                     //enter details per task
                     markObtained = (double)InputValidation("Enter the mark obtained: ");
-                    markAchievable = (double)InputValidation("Enter the marks achievable: ");
+
+                    //ensure there's no divison by zero
+                    do
+                    {
+                        markAchievable = (double)InputValidation("Enter the marks achievable: ");
+
+                        if (markAchievable == 0)
+                        {
+                            //display error message
+                            Console.WriteLine("Cannot divide by zero. (Check syllabus/module guide for mark)");
+                        }
+
+                    } while (markAchievable == 0);
+
                     finalMarkWeight = (double)InputValidation("Enter the weight of the task to the final semester mark in percentage (%): ");
 
                     //calculate the task's contribution mark
@@ -113,7 +121,7 @@ namespace Academic_Performance_Tracker_Console
         {
             //banner
             Console.WriteLine("\n\n".PadRight(100, '-'));
-            Console.WriteLine($"The predicted mark for {moduleCode.ToUpper()} is {predictedMark:C2}");
+            Console.WriteLine($"The predicted mark for {moduleCode.ToUpper()} is {predictedMark:F2}");
         }
 
         //add the contribution marks to the contributionMark list
